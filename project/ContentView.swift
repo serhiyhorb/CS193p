@@ -9,26 +9,28 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack/*(alignment: .leading, spacing: 1)*/ {
-            Image(systemName: "globe")
-            if true {
-                Text("greetings!")
-            }
-            Text("hodwy!")
-            Text("Hello,")
-            Circle()
+        VStack {
+            pegs(colors: [.red, .green, .green, .yellow])
+            pegs(colors: [.red, .blue, .green, .red])
+            pegs(colors: [.red, .yellow, .green, .blue])
         }
-//            Image(systemName: "globe")
-//                .imageScale(.large)
-//                .foregroundStyle(.tint)
-//            Text("Hello, world!")
-//            Circle()
-//        }
-//        .padding()
+        .padding()
     }
     
-    
+    func pegs(colors: Array<Color>) -> some View {
+        HStack {
+            ForEach(colors.indices, id: \.self) { index in
+                RoundedRectangle(cornerRadius: 10)
+                    .aspectRatio(1, contentMode: .fit)
+                    .foregroundStyle(colors[index])
+            }
+            MatchMarkers(matches: [.exact, .inexact, .nomatch, .exact])
+        }
+
+    }
 }
+
+
 
 #Preview {
     ContentView()
