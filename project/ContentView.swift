@@ -15,6 +15,7 @@ struct ContentView: View {
                 Text("greetings!")
             }
             Text("hodwy!")
+            Text("Hello")
             Circle()
         }
 //            Image(systemName: "globe")
