@@ -1,0 +1,73 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# User-specific Xcode settings
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# CocoaPods
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+
+# App archives and exported builds
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcarchive
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.swp
+*~
+
+# macOS
+.DS_Store
+
+# Environment and secret files
+.env
+.env.*
+*.p12
+*.mobileprovision
+*.cer
+
+# Firebase configuration
+# Uncomment this if GoogleService-Info.plist contains project-specific secrets
+# GoogleService-Info.plist
+
+# IDEs
+.idea/
+.vscode/
+
+# Dependency managers
+.bundle/
+vendor/bundle/
+
+# Code coverage
+*.profdata
+*.gcda
+*.gcno
+coverage/
