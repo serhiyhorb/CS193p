@@ -29,8 +29,9 @@ struct MatchMarkers: View {
     }
     
     func matchMarker(peg: Int) -> some View {
-        let exactCount: Int = matches.filter { $0 == .exact }.count
-        let foundCount: Int = matches.filter { $0 != .nomatch }.count
+        
+        let exactCount = matches.count { $0 == .exact }
+        let foundCount = matches.count { $0 != .nomatch }
         return Circle()
             .fill(exactCount > peg ? Color.primary : Color.clear)
             .strokeBorder(foundCount > peg ? Color.primary : Color.clear, lineWidth: 2)
@@ -39,5 +40,5 @@ struct MatchMarkers: View {
 }
 
 #Preview {
-    MatchMarkers(matches: [.exact, .inexact, .nomatch, .exact])
+    MatchMarkers(matches: [.exact, .inexact, .nomatch])
 }
