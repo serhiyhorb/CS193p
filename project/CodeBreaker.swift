@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-typealias Peg = Color
+typealias Peg = String
 
 struct CodeBreaker {
     var masterCode: Code = Code(kind: .master)
@@ -15,7 +15,7 @@ struct CodeBreaker {
     var attempts: [Code] = []
     let pegChoices: [Peg]
     
-    init(pegChoices: [Peg] = [.red, .green, .blue, .yellow]) {
+    init(pegChoices: [Peg] = ["😀", "😎", "🥳", "🎃"]) {
         self.pegChoices = pegChoices
         masterCode.randomize(from: pegChoices)
         print(masterCode)
@@ -42,7 +42,7 @@ struct Code {
     var kind: Kind
     var pegs: [Peg] = Array(repeating: Code.missing, count: 4)
     
-    static let missing: Peg = .clear
+    static let missing: Peg = ""
     
     enum Kind: Equatable {
         case master
