@@ -68,3 +68,37 @@ struct CodeBreakerView: View {
 #Preview {
     CodeBreakerView()
 }
+
+extension Color {
+    init?(named name: String) {
+        switch name.lowercased() {
+        case "red": self = .red
+        case "green": self = .green
+        case "blue": self = .blue
+        case "yellow": self = .yellow
+        case "orange": self = .orange
+        case "purple": self = .purple
+        case "pink": self = .pink
+        case "gray", "grey": self = .gray
+        case "black": self = .black
+        case "white": self = .white
+        default: return nil
+        }
+    }
+
+    var name: String? {
+        switch self {
+        case .red: return "red"
+        case .green: return "green"
+        case .blue: return "blue"
+        case .yellow: return "yellow"
+        case .orange: return "orange"
+        case .purple: return "purple"
+        case .pink: return "pink"
+        case .gray: return "gray"
+        case .black: return "black"
+        case .white: return "white"
+        default: return nil
+        }
+    }
+}
