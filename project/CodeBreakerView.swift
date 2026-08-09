@@ -12,7 +12,7 @@ struct CodeBreakerView: View {
     
     var body: some View {
         VStack {
-            view(for: game.masterCode)
+            view(for: game.masterCode) 
             ScrollView {
                 view(for: game.guess)
                 ForEach(game.attempts.indices.reversed(), id: \.self) { index in
@@ -38,7 +38,7 @@ struct CodeBreakerView: View {
             ForEach(code.pegs.indices, id: \.self) { index in
                 RoundedRectangle(cornerRadius: 10)
                     .overlay {
-                        if code.pegs[index] == Code.missing {
+                        if code.pegs[index] == Code.missingPeg {
                             RoundedRectangle(cornerRadius: 10)
                                 .strokeBorder(Color.gray)
                         }
@@ -52,10 +52,15 @@ struct CodeBreakerView: View {
                         }
                     }
             }
-            MatchMarkers(matches: code.matches)
+            Rectangle().foregroundStyle(Color.clear)
+                .aspectRatio(1, contentMode: .fit)
                 .overlay {
-                    if code.kind == .guess {
-                        guessButton
+                    if let matches = code.matches {
+                        MatchMarkers(matches: matches)
+                    } else {
+                        if code.kind == .guess {
+                            guessButton
+                        }
                     }
                 }
         }
@@ -69,36 +74,36 @@ struct CodeBreakerView: View {
     CodeBreakerView()
 }
 
-extension Color {
-    init?(named name: String) {
-        switch name.lowercased() {
-        case "red": self = .red
-        case "green": self = .green
-        case "blue": self = .blue
-        case "yellow": self = .yellow
-        case "orange": self = .orange
-        case "purple": self = .purple
-        case "pink": self = .pink
-        case "gray", "grey": self = .gray
-        case "black": self = .black
-        case "white": self = .white
-        default: return nil
-        }
-    }
-
-    var name: String? {
-        switch self {
-        case .red: return "red"
-        case .green: return "green"
-        case .blue: return "blue"
-        case .yellow: return "yellow"
-        case .orange: return "orange"
-        case .purple: return "purple"
-        case .pink: return "pink"
-        case .gray: return "gray"
-        case .black: return "black"
-        case .white: return "white"
-        default: return nil
-        }
-    }
-}
+//extension Color {
+//    init?(named name: String) {
+//        switch name.lowercased() {
+//        case "red": self = .red
+//        case "green": self = .green
+//        case "blue": self = .blue
+//        case "yellow": self = .yellow
+//        case "orange": self = .orange
+//        case "purple": self = .purple
+//        case "pink": self = .pink
+//        case "gray", "grey": self = .gray
+//        case "black": self = .black
+//        case "white": self = .white
+//        default: return nil
+//        }
+//    }
+//
+//    var name: String? {
+//        switch self {
+//        case .red: return "red"
+//        case .green: return "green"
+//        case .blue: return "blue"
+//        case .yellow: return "yellow"
+//        case .orange: return "orange"
+//        case .purple: return "purple"
+//        case .pink: return "pink"
+//        case .gray: return "gray"
+//        case .black: return "black"
+//        case .white: return "white"
+//        default: return nil
+//        }
+//    }
+//}

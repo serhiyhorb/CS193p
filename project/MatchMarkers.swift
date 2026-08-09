@@ -25,6 +25,7 @@ struct MatchMarkers: View {
                 matchMarker(peg: 2)
                 matchMarker(peg: 3)
             }
+            
         }
     }
     
