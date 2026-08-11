@@ -8,20 +8,22 @@
 import SwiftUI
 
 struct CodeBreakerView: View {
-    //MARK: Data Owned By Me
-    @State var game = CodeBreaker(pegChoices: [.brown, .yellow, .orange, .black, .green])
+    // MARK: Data In
+    @Environment(\.words) var words
     
+    // MARK: Data Owned by Me
+    @State private var game = CodeBreaker(pegChoices: [.brown, .yellow, .orange, .black, .green])
     @State private var selection: Int = 0
-        
-    //MARK: - Body
+    
+    // MARK: - Body
+    
     var body: some View {
         VStack {
-            view(for: game.masterCode) 
+            view(for: game.masterCode)
             ScrollView {
                 if !game.isOver {
-                    view (for: game.guess)
+                    view(for: game.guess)
                 }
-                view(for: game.guess)
                 ForEach(game.attempts.indices.reversed(), id: \.self) { index in
                     view(for: game.attempts[index])
                 }
@@ -34,26 +36,22 @@ struct CodeBreakerView: View {
         .padding()
     }
     
-//    var pegChooser: some View {
-//
-//    }
-    
     var guessButton: some View {
         Button("Guess") {
             withAnimation {
                 game.attemptGuess()
                 selection = 0
             }
+            print ("random word = \(words.random(length: 5) ?? "none")")
         }
-        .font(.system (size:GuessButton.maximumFontSize) )
+        .font(.system(size: GuessButton.maximumFontSize))
         .minimumScaleFactor(GuessButton.scaleFactor)
     }
     
     func view(for code: Code) -> some View {
         HStack {
             CodeView(code: code, selection: $selection)
-            Rectangle().foregroundStyle(Color.clear)
-                .aspectRatio(1, contentMode: .fit)
+            Color.clear.aspectRatio(1, contentMode: .fit)
                 .overlay {
                     if let matches = code.matches {
                         MatchMarkers(matches: matches)
@@ -64,11 +62,8 @@ struct CodeBreakerView: View {
                     }
                 }
         }
-
     }
-    
 
-    
     struct GuessButton {
         static let minimumFontSize: CGFloat = 8
         static let maximumFontSize: CGFloat = 80
@@ -76,13 +71,12 @@ struct CodeBreakerView: View {
     }
 }
 
-
-#Preview {
-    CodeBreakerView()
-}
-
 extension Color {
     static func gray(_ brightness: CGFloat) -> Color {
         return Color(hue: 148/360, saturation: 0, brightness: brightness)
     }
+}
+
+#Preview {
+    CodeBreakerView()
 }
