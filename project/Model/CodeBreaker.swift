@@ -15,6 +15,9 @@ struct CodeBreaker {
     var attempts: [Code] = []
     let pegChoices: [Peg]
     
+    var startTime: Date = Date.now
+    var endTime: Date?
+    
     init(pegChoices: [Peg] = [.red, .green, .blue, .yellow]) {
         self.pegChoices = pegChoices
         masterCode.randomize(from: pegChoices)
@@ -38,6 +41,8 @@ struct CodeBreaker {
         guess.reset()
         if isOver {
             masterCode.kind = .master(isHidden: false)
+            endTime = .now
+            endTime = nil
         }
     }
     
