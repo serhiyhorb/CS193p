@@ -5,7 +5,6 @@
 //  Created by Arseniy on 10.08.2026.
 //
 
-
 import SwiftUI
 
 struct Code {
@@ -59,8 +58,7 @@ struct Code {
         }
         let exactMatches = Array (backwardsExactMatches.reversed())
         return pegs.indices.map { index in
-            if exactMatches [index] != .exact,
-               let matchIndex = pegsToMatch.firstIndex(of: pegs[index]) {
+            if exactMatches [index] != .exact, let matchIndex = pegsToMatch.firstIndex(of: pegs[index]) {
                 pegsToMatch.remove(at: matchIndex)
                 return .inexact
             } else {
