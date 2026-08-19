@@ -20,7 +20,6 @@ struct PegView: View {
             .contentShape(pegShape)
             .aspectRatio(1, contentMode: .fit)
             .foregroundStyle(peg)
-
     }
 }
 

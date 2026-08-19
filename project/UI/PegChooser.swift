@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct PegChooser: View {
+    
     //MARK: Data In
     let choices: [Peg]
     
@@ -29,6 +30,9 @@ struct PegChooser: View {
     }
 }
 
-//#Preview {
-//    PegChooser()
-//}
+#Preview {
+    PegChooser(choices: [Color.red, .blue, .green, .yellow]) { peg in
+        print("chose \(peg)")
+    }
+    .padding()
+}

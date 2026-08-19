@@ -15,13 +15,27 @@ typealias Peg = Color
     var guess: Code = Code(kind: .guess)
     var attempts: [Code] = []
     var pegChoices: [Peg]
-    var startTime: Date = Date.now
+    var startTime: Date?
     var endTime: Date?
+    var elapsedTime: TimeInterval = 0
     
     init(name: String = "Code Breaker", pegChoices: [Peg] = [.red, .green, .blue, .yellow]) {
         self.name = name
         self.pegChoices = pegChoices
         masterCode.randomize(from: pegChoices)
+    }
+    
+    func startTimer() {
+        if startTime == nil, !isOver {
+            startTime = .now
+        }
+    }
+    
+    func pauseTimer() {
+        if let startTime {
+            elapsedTime += Date.now.timeIntervalSince(startTime)
+        }
+        startTime = nil
     }
     
     var isOver : Bool {
@@ -35,6 +49,7 @@ typealias Peg = Color
         attempts.removeAll()
         startTime = .now
         endTime = nil
+        elapsedTime = 0
     }
     
     func attemptGuess() {
@@ -44,9 +59,9 @@ typealias Peg = Color
         attempts.insert(attempt, at: 0)
         guess.reset()
         if isOver {
-            masterCode.kind = .master(isHidden: false)
             endTime = .now
-            endTime = nil
+            masterCode.kind = .master(isHidden: false)
+            pauseTimer()
         }
     }
     
@@ -55,15 +70,15 @@ typealias Peg = Color
         guess.pegs[index] = peg
     }
     
-    func changeGuessPeg(at index: Int) {
-        let existingPeg = guess.pegs[index]
-        if let indexOfExistingPegChoices = pegChoices.firstIndex(of: existingPeg) {
-            let newPeg = pegChoices[(indexOfExistingPegChoices + 1) % pegChoices.count]
-            guess.pegs[index] = newPeg
-        } else {
-            guess.pegs[index] = pegChoices.first ?? Code.missingPeg
-        }
-    }
+//    func changeGuessPeg(at index: Int) {
+//        let existingPeg = guess.pegs[index]
+//        if let indexOfExistingPegChoices = pegChoices.firstIndex(of: existingPeg) {
+//            let newPeg = pegChoices[(indexOfExistingPegChoices + 1) % pegChoices.count]
+//            guess.pegs[index] = newPeg
+//        } else {
+//            guess.pegs[index] = pegChoices.first ?? Code.missingPeg
+//        }
+//    }
 }
 
 extension CodeBreaker: Identifiable, Hashable, Equatable {

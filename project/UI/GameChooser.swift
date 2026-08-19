@@ -26,8 +26,6 @@ struct GameChooser: View {
             }
         }
 //        .navigationSplitViewStyle(.balanced)
-        
-        
     }
 }
 
