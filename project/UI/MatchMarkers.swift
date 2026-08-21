@@ -7,12 +7,6 @@
 
 import SwiftUI
 
-enum Match {
-    case nomatch
-    case exact
-    case inexact
-}
-
 struct MatchMarkers: View {
     //MARK: Data In
     let matches: [Match]
@@ -20,18 +14,22 @@ struct MatchMarkers: View {
     //MARK: - Body
     
     var body: some View {
-        HStack {
-            VStack {
-                matchMarker(peg: 0)
-                matchMarker(peg: 1)
+        if !matches.isEmpty {
+            HStack {
+                VStack {
+                    matchMarker(peg: 0)
+                    matchMarker(peg: 1)
+                }
+                VStack {
+                    matchMarker(peg: 2)
+                    matchMarker(peg: 3)
+                }
+                
             }
-            VStack {
-                matchMarker(peg: 2)
-                matchMarker(peg: 3)
-            }
-            
         }
     }
+        
+    
     
     func matchMarker(peg: Int) -> some View {
         
