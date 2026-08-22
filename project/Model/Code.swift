@@ -5,12 +5,13 @@
 //  Created by Arseniy on 10.08.2026.
 //
 
-import SwiftUI
+import Foundation
 import SwiftData
 
 @Model class Code {
     var _kind: String = Kind.unknown.description
     var pegs: [Peg]
+    var timestamp = Date.now
     
     var kind: Kind {
         get { return Kind(_kind) }
@@ -38,13 +39,13 @@ import SwiftData
         }
     }
     
-    func reset () {
+    func reset() {
         pegs = Array(repeating: Code.missingPeg, count: 4)
     }
     
     var matches: [Match]? {
         switch kind {
-        case .attempt(let matches):return matches
+        case .attempt(let matches): return matches
         default: return nil
         }
     }
@@ -60,21 +61,20 @@ import SwiftData
                 return .nomatch
             }
         }
-        let exactMatches = Array (backwardsExactMatches.reversed())
+        let exactMatches = Array(backwardsExactMatches.reversed())
         return pegs.indices.map { index in
-            if exactMatches [index] != .exact, let matchIndex = pegsToMatch.firstIndex(of: pegs[index]) {
+            if exactMatches[index] != .exact, let matchIndex = pegsToMatch.firstIndex(of: pegs[index]) {
                 pegsToMatch.remove(at: matchIndex)
                 return .inexact
             } else {
                 return exactMatches[index]
-                }
             }
         }
+    }
 }
 
 enum Match: String {
     case nomatch
     case exact
     case inexact
-    
 }
